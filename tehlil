@@ -1,0 +1,12 @@
+def artim_sinfi(faiz): 
+  return "Yüksək artım" if faiz >= 20 else "Orta artım" if faiz >= 8 else
+"Sabit" if faiz >= 0 else "Ucuzlama" 
+d = (p.iloc[-1] / p.iloc[0] - 1) * 100 
+dey = pd.DataFrame({"Dəyişmə (%)": d, "Sinif":
+d.map(artim_sinfi)}).sort_values("Dəyişmə (%)", ascending=False)
+ayliq = p.pct_change().iloc[1:] * 100
+sic = pd.DataFrame({"Ay": ayliq.idxmax(), "Ən böyük aylıq artım (%)":
+ayliq.max()})
+ind = p / p.iloc[0] * 100 
+ind["Səbət indeksi"] = ind.mean(axis=1) p
+rint(dey.round(2), sic.round(2), sep="\n")
